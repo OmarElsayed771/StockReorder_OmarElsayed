@@ -1,0 +1,58 @@
+# StockReorder_OmarElsayed
+
+UiPath RPA project (Sprint 3 · Module 5: Exceptions, Logging & Testing) built as a State Machine. It reads a stock list, finds the products running low, works out what to order, and flags orders that need manager approval.
+
+## Business rule
+- A product is **low** when `Qty <= ReorderLevel`.
+- **Order Qty** = `ReorderLevel * 2 - Qty`
+- **Cost** = `Order Qty * UnitCost`
+- **Status** = `Needs approval` if Cost is **more than 10,000**, otherwise `Ordered`.
+
+## How it works
+`Main.xaml` is a State Machine:
+
+| State | What it does |
+|---|---|
+| Init - Read & Filter Stock | Reads `Data\Stock.xlsx` inside a Try Catch, then filters the low products with LINQ |
+| Get Next Low Product | Picks the next low product by index |
+| Process Product | Invokes `CalculateReorderRule.xaml`, adds the result row, logs it |
+| Final State | Logs that the run finished |
+
+- If the stock file is missing or renamed, the robot logs one clear error line and goes straight to the Final State without crashing.
+- When all products are handled, the robot sorts by Cost (highest first), writes `Data\Output\ReorderList.xlsx`, and logs a LINQ summary line.
+
+## Expected result (with the provided Stock.xlsx)
+- 15 products read, **8 low**
+- 3 Ordered (total **14,575.00 EGP**), 5 Need approval
+- Log: `8 low products · Ordered total 14,575.00 EGP · 5 need approval.`
+
+## Test case
+`Test_CalculateReorderRule.xaml` is a data-driven test (Given / When / Then) that runs the rule workflow with rows from `ReorderTestData_OmarElsayed.xlsx` and verifies both **Cost** and **Status**. The rows cover:
+- Qty exactly at ReorderLevel
+- Cost exactly 10,000 (stays Ordered)
+- Cost just over 10,000 (Needs approval)
+- A normal Ordered case and a normal Needs approval case
+
+Changing the 10,000 limit in the workflow makes at least one row fail, which shows the edge cases are really tested.
+
+## Project structure
+```
+Main.xaml                           State Machine (entry point)
+Workflows/CalculateReorderRule.xaml Order Qty, Cost and Status rule
+Tests/Test_CalculateReorderRule.xaml Data-driven test case
+Data/Stock.xlsx                     Input (sheet: Stock)
+Data/ReorderTestData_OmarElsayed.xlsx Test data
+Data/Output/ReorderList.xlsx        Robot output
+```
+
+## Requirements
+- UiPath Studio Community Edition 2025.10 or later (VB.NET, Windows)
+- Packages: `UiPath.Excel.Activities`, `UiPath.Testing.Activities`
+
+## How to run
+1. Open the project in UiPath Studio.
+2. Run `Main.xaml`. The output is written to `Data\Output\ReorderList.xlsx`.
+3. Open **Test Explorer** and run the test case to check the rule.
+
+## Author
+Omar Elsayed
