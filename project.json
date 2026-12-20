@@ -1,0 +1,69 @@
+{
+  "name": "StockReorder_OmarElsayed",
+  "projectId": "f49de10e-3346-44a0-b963-1266a9d7e898",
+  "description": "This is the solution for week 5 task:\r\nWeekly Task: Low-Stock Reorder",
+  "main": "Main.xaml",
+  "dependencies": {
+    "UiPath.Excel.Activities": "[3.8.1]",
+    "UiPath.GSuite.Activities": "[3.13.10]",
+    "UiPath.System.Activities": "[26.10.2]",
+    "UiPath.Testing.Activities": "[26.10.0]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.1",
+  "studioVersion": "27.0.207.0",
+  "projectVersion": "1.0.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "8f24800a-9863-48ac-b211-c3b139dee3d9",
+        "dataVariationFilePath": ".variations\\ReorderTestData_Omar Elsayed_Sheet1_1.json",
+        "testCaseType": "TestCase",
+        "fileName": "Tests\\Test_CalculateReorderRule.xaml"
+      }
+    ],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "2872fbef-1b8c-4bb3-a2fe-61c5ed55c12a",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows",
+  "dotNetVersion": "net10.0"
+}

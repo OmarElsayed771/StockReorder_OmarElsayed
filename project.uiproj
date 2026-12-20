@@ -1,0 +1,6 @@
+{
+  "Name": "StockReorder_OmarElsayed",
+  "ProjectType": "Process",
+  "Description": "This is the solution for week 5 task:\r\nWeekly Task: Low-Stock Reorder",
+  "MainFile": "Main.xaml"
+}
